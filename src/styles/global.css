@@ -254,6 +254,11 @@ a.carte-expertise:focus-visible { outline: 3px solid var(--orange); outline-offs
   .pied__reseaux { margin-top: 8px; gap: 24px; }
 }
 
+/* Petits écrans : un titre de section en capitales tient dans la largeur (DEC-VITRINE-033, correction 3). */
+@media (max-width: 480px) {
+  .titre-section { font-size: min(2rem, 7.2vw); overflow-wrap: break-word; }
+}
+
 /* Compléments */
 .titre-section--casse { text-transform: none; }
 .centre { text-align: center; margin-top: 48px; }
