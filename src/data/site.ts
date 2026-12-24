@@ -29,7 +29,7 @@ export const site = {
     contact: 'https://support.github.com/contact',
   },
   messagerie: 'Google Workspace (Google)',
-  // Liens des réseaux sociaux : à fournir par Brice. Vide = icône affichée sans lien.
+  // Liens des réseaux sociaux : à fournir par Brice. Non affichés depuis le retrait du bloc « Suivez-nous » (DEC-VITRINE-033, correction 5).
   reseaux: [
     { nom: 'LinkedIn', icone: 'linkedin', url: '' },
     { nom: 'Instagram', icone: 'instagram', url: '' },

@@ -1,5 +1,5 @@
 ---
-import Icone from './Icone.astro';
+// Bloc « Suivez-nous » retiré : quatre icônes sans destination (DEC-VITRINE-033, correction 5).
 import { site, navigation, pageContact, pageMentions, pageAccessibilite } from '../data/site';
 ---
 <footer class="pied">
@@ -31,17 +31,6 @@ import { site, navigation, pageContact, pageMentions, pageAccessibilite } from '
       <ul class="pied__liste pied__liste--legal">
         <li><a href={pageMentions.href}>{pageMentions.libelle}</a></li>
         <li><a href={pageAccessibilite.href}>{pageAccessibilite.libelle}</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h2 class="pied__titre">Suivez-nous</h2>
-      <ul class="pied__reseaux">
-        {site.reseaux.map((r) => (
-          <li>{r.url
-            ? <a href={r.url} aria-label={r.nom} rel="noopener"><Icone nom={r.icone} taille={44} /></a>
-            : <span aria-label={r.nom} role="img"><Icone nom={r.icone} taille={44} /></span>}</li>
-        ))}
       </ul>
     </div>
   </div>

@@ -178,7 +178,7 @@ a.carte-expertise:focus-visible { outline: 3px solid var(--orange); outline-offs
 
 /* Pied de page clair */
 .pied { background: linear-gradient(120deg, #fff 0%, var(--pied) 45%, #e5f1fc 100%); color: #111; padding: 26px clamp(16px, 2vw, 36px) 14px; }
-.pied__grille { max-width: 1640px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1.2fr 1fr 0.9fr; gap: 32px; align-items: start; }
+.pied__grille { max-width: 1640px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1.2fr 1fr; gap: 32px; align-items: start; }
 .pied__logo { align-self: center; padding-left: 96px; }
 .pied__logo img { width: 230px; height: auto; }
 .pied__titre { font-family: var(--texte); font-weight: 700; font-size: 1.95rem; margin: 0 0 22px; }
