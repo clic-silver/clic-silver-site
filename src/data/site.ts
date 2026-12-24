@@ -7,6 +7,9 @@ export const site = {
   logo: '/logo-clic-silver.svg',
   logoAlt: 'Logo de Clic Silver Digital Solutions, conseil et ingénierie informatique',
   logoAltPied: 'Logo Clic Silver Digital Solutions',
+  // Image de partage par défaut (balises og:image), dans public/images/ (DEC-VITRINE-033, correction 9).
+  imagePartage: 'accueil-hero.jpg',
+  imagePartageAlt: 'Professionnels échangeant autour d’un projet numérique',
   contact: {
     courriel: 'contact@clicsilver.com',
     adresse: '78630 Orgeval — Île-de-France, France', // siège de la société (DEC-VITRINE-028) ; Achères est l'adresse personnelle de Brice, jamais sur le site

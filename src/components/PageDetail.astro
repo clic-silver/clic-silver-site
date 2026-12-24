@@ -9,7 +9,7 @@ import type { PageDetail } from '../data/pages-detail';
 interface Props { page: PageDetail; rubrique: { libelle: string; href: string; tout: string } }
 const { page, rubrique } = Astro.props;
 ---
-<Base titre={page.titreOnglet} description={page.description}>
+<Base titre={page.titreOnglet} description={page.description} image={`pages/${page.bandeau}`} imageAlt={page.alt}>
   <section class="detail-bandeau">
     <div class="conteneur">
       <p class="detail-bandeau__fil">{rubrique.libelle}</p>
