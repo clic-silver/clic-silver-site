@@ -178,6 +178,19 @@ const plan = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'si
   controle('C10', 'Plan du site : pages indexables seulement', ecarts);
 }
 
+// C11 — Accueil : bloc « Des expertises mobilisées » sans fournisseur cité, texte validé (DEC-VITRINE-035, v1.1.1).
+{
+  const texte = sansBalises(accueil).replace(/&#39;|&rsquo;/g, '’');
+  const ecarts = [];
+  if (/Merradis/i.test(accueil)) ecarts.push('/ : mention de Merradis Group dans l\'accueil');
+  for (const phrase of [
+    'Des expertises mobilisées selon votre projet.',
+    'Pour vos besoins en hébergement, cloud, infrastructure et cybersécurité, nous nous appuyons sur les solutions et les acteurs du marché les plus adaptés à vos enjeux.',
+    'Un interlocuteur unique pilote la démarche et coordonne les expertises nécessaires à la réussite de votre projet.',
+  ]) if (!texte.includes(phrase)) ecarts.push(`/ : phrase attendue absente « ${phrase.slice(0, 60)}… »`);
+  controle('C11', 'Accueil : bloc « Des expertises mobilisées » sans fournisseur cité', ecarts);
+}
+
 // L — Aucun lien interne cassé (liens, images, feuilles de style, icônes).
 {
   const ecarts = [];
