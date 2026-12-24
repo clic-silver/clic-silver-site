@@ -1,4 +1,5 @@
 ---
+// « Explorer » reprend tout le menu, dont « Nos prestations » (DEC-VITRINE-033, correction 6).
 // Bloc « Suivez-nous » retiré : quatre icônes sans destination (DEC-VITRINE-033, correction 5).
 import { site, navigation, pageContact, pageMentions, pageAccessibilite } from '../data/site';
 ---
@@ -23,9 +24,7 @@ import { site, navigation, pageContact, pageMentions, pageAccessibilite } from '
     <div>
       <h2 class="pied__titre">Explorer</h2>
       <ul class="pied__liste">
-        <li><a href={navigation[0].href}>{navigation[0].libelle}</a></li>
-        <li><a href={navigation[1].href}>{navigation[1].libelle}</a></li>
-        <li><a href={navigation[3].href}>{navigation[3].libelle}</a></li>
+        {navigation.map((l) => <li><a href={l.href}>{l.libelle}</a></li>)}
         <li><a href={pageContact.href}>{pageContact.libelle}</a></li>
       </ul>
       <ul class="pied__liste pied__liste--legal">
