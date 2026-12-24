@@ -4,8 +4,9 @@ import PiedDePage from '../components/PiedDePage.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 
-interface Props { titre: string; description: string }
-const { titre, description } = Astro.props;
+// noindex : page servie mais non indexée, et absente du plan du site (DEC-VITRINE-033).
+interface Props { titre: string; description: string; noindex?: boolean }
+const { titre, description, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="fr">
@@ -14,6 +15,7 @@ const { titre, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre} — {site.nom}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <!-- GitHub Pages n'envoie pas d'en-têtes HTTP personnalisés : CSP en meta (frame-ancestors non supporté en meta), DEC-VITRINE-027. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action mailto:" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />

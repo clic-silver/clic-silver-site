@@ -46,8 +46,8 @@ export const navigation = [
   { libelle: 'Notre histoire et vision', href: '/notre-histoire-et-vision/' },
   { libelle: 'Nos prestations', href: '/nos-prestations/' },
   { libelle: 'Notre expertise', href: '/notre-expertise/' },
-  { libelle: 'Actualités', href: '/actualites/' },
 ] as const;
+// Actualités : retirée du menu et du pied de page tant qu'elle est vide ; l'adresse /actualites/ reste servie, en noindex (DEC-VITRINE-033, correction 4).
 
 export const pageContact = { libelle: 'Nous contacter', href: '/nous-contacter/' } as const;
 export const pageMentions = { libelle: 'Mentions légales', href: '/mentions-legales/' } as const;

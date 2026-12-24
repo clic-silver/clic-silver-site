@@ -1,9 +1,10 @@
 ---
 // Page Actualités (DEC-VITRINE-020, 025) : en attente des premières publications, sans image.
+// Hors du menu et du pied de page, servie en noindex (DEC-VITRINE-033, correction 4).
 import Base from '../layouts/Base.astro';
 import { pageContact } from '../data/site';
 ---
-<Base titre="Actualités et regards sur le numérique" description="Retrouvez bientôt les analyses et les actualités de Clic Silver sur les projets SI, le développement web, la gouvernance et les pratiques DevOps.">
+<Base noindex titre="Actualités et regards sur le numérique" description="Retrouvez bientôt les analyses et les actualités de Clic Silver sur les projets SI, le développement web, la gouvernance et les pratiques DevOps.">
   <section class="detail-bandeau actualites">
     <div class="conteneur">
       <h1 class="detail-bandeau__titre">Actualités &amp; perspectives</h1>
