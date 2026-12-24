@@ -1,13 +1,14 @@
 ---
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
-import { site } from '../data/site';
+import { site, pagesNonIndexees } from '../data/site';
 import '../styles/global.css';
 
-// noindex : page servie mais non indexée, et absente du plan du site (DEC-VITRINE-033).
+// noindex : page de pagesNonIndexees, servie mais non indexée et absente du plan du site (DEC-VITRINE-033).
 // Partage (DEC-VITRINE-033, correction 9) : titre, description et image, un visuel déjà présent sur le site (défaut : celui de l'accueil).
-interface Props { titre: string; description: string; noindex?: boolean; image?: string; imageAlt?: string }
-const { titre, description, noindex = false, image = site.imagePartage, imageAlt = site.imagePartageAlt } = Astro.props;
+interface Props { titre: string; description: string; image?: string; imageAlt?: string }
+const { titre, description, image = site.imagePartage, imageAlt = site.imagePartageAlt } = Astro.props;
+const noindex = pagesNonIndexees.includes(Astro.url.pathname.replace(/\/?$/, '/'));
 const titreComplet = `${titre} — ${site.nom}`;
 const adresse = new URL(Astro.url.pathname, Astro.site).href;
 const imagePartage = new URL(`/images/${image}`, Astro.site).href;

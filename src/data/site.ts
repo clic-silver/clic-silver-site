@@ -51,6 +51,8 @@ export const navigation = [
   { libelle: 'Notre expertise', href: '/notre-expertise/' },
 ] as const;
 // Actualités : retirée du menu et du pied de page tant qu'elle est vide ; l'adresse /actualites/ reste servie, en noindex (DEC-VITRINE-033, correction 4).
+// Pages servies mais non indexées : balise noindex (Base.astro) et absence du plan du site (sitemap.xml.ts), une seule liste.
+export const pagesNonIndexees = ['/actualites/'];
 
 export const pageContact = { libelle: 'Nous contacter', href: '/nous-contacter/' } as const;
 export const pageMentions = { libelle: 'Mentions légales', href: '/mentions-legales/' } as const;
