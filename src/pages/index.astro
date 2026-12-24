@@ -19,13 +19,14 @@ const valeurs = [
   { n: '02', icone: 'tableau', titre: 'Maîtriser', texte: 'Backlog priorisé, étapes visibles, tests, documentation et points réguliers : vous savez ce qui avance, ce qui bloque et ce qui doit être arbitré.' },
   { n: '03', icone: 'bouclier', titre: 'Faire durer', texte: 'Notre accompagnement continue au-delà de la livraison : suivi des usages, évolutions, maintenance et transfert de compétences pour faire vivre votre investissement.' },
 ];
+// Chaque bloc mène à sa page de détail (DEC-VITRINE-033, correction 2).
 const expertises = [
-  { titre: 'Développement web', image: 'accueil-expertise-developpement-web.jpg', alt: 'Code d’une application web sur un écran', icone: 'puce', texte: 'Sites professionnels, applications métier et intégrations API : des solutions adaptées à vos processus, conçues pour être utiles, maintenables et évolutives.' },
-  { titre: 'Audit & conseils', image: 'accueil-expertise-audit-conseils.jpg', alt: 'Consultants étudiant une architecture et des indicateurs de performance', icone: 'bouclier', texte: 'Diagnostic de l’existant, comparaison de scénarios, analyse des risques et feuille de route priorisée : des décisions étayées avant d’investir.' },
-  { titre: 'Marketing & SEO', image: 'accueil-expertise-marketing-seo.jpg', alt: 'Indicateurs de visibilité et de conversion sur un tableau de bord marketing', icone: 'puce', texte: 'Référencement, contenus et campagnes : nous relions votre visibilité en ligne aux intentions de vos clients et aux objectifs de votre activité.' },
-  { titre: 'Consulting & accompagnement', image: 'accueil-expertise-consulting.jpg', alt: 'Atelier de travail entre responsables métiers et équipe informatique', icone: 'bouclier', texte: 'Cadrage, AMOA, coordination des équipes et pilotage des prestataires : nous structurons vos projets pour rendre les engagements, les décisions et les résultats visibles.' },
-  { titre: 'Pilotage de projets et gouvernance du SI', image: 'prestations-pilotage-gouvernance.jpg', alt: 'Tableau de pilotage avec roadmap, indicateurs et décisions', icone: 'tableau', texte: 'Lorsque votre application est déjà en service, nous aidons à organiser les demandes métiers, les recettes, les mises en production et la relation avec les prestataires. Pour passer de la gestion des urgences à une feuille de route partagée.' },
-  { titre: 'DevOps & Cloud', image: 'expertise-devops-cloud.jpg', alt: 'Équipe observant un pipeline de déploiement et une infrastructure cloud', icone: 'nuage', texte: 'Pipelines CI/CD, conteneurs, supervision et infrastructures : nous relions la construction des applications à des pratiques de déploiement et d’exploitation maîtrisées, en mobilisant des expertises partenaires selon les besoins.' },
+  { titre: 'Développement web', href: '/notre-expertise/developpement-web/', image: 'accueil-expertise-developpement-web.jpg', alt: 'Code d’une application web sur un écran', icone: 'puce', texte: 'Sites professionnels, applications métier et intégrations API : des solutions adaptées à vos processus, conçues pour être utiles, maintenables et évolutives.' },
+  { titre: 'Audit & conseils', href: '/notre-expertise/audit-conseils/', image: 'accueil-expertise-audit-conseils.jpg', alt: 'Consultants étudiant une architecture et des indicateurs de performance', icone: 'bouclier', texte: 'Diagnostic de l’existant, comparaison de scénarios, analyse des risques et feuille de route priorisée : des décisions étayées avant d’investir.' },
+  { titre: 'Marketing & SEO', href: '/notre-expertise/marketing-seo/', image: 'accueil-expertise-marketing-seo.jpg', alt: 'Indicateurs de visibilité et de conversion sur un tableau de bord marketing', icone: 'puce', texte: 'Référencement, contenus et campagnes : nous relions votre visibilité en ligne aux intentions de vos clients et aux objectifs de votre activité.' },
+  { titre: 'Consulting & accompagnement', href: '/notre-expertise/consulting-accompagnement/', image: 'accueil-expertise-consulting.jpg', alt: 'Atelier de travail entre responsables métiers et équipe informatique', icone: 'bouclier', texte: 'Cadrage, AMOA, coordination des équipes et pilotage des prestataires : nous structurons vos projets pour rendre les engagements, les décisions et les résultats visibles.' },
+  { titre: 'Pilotage de projets et gouvernance du SI', href: '/nos-prestations/pilotage-gouvernance/', image: 'prestations-pilotage-gouvernance.jpg', alt: 'Tableau de pilotage avec roadmap, indicateurs et décisions', icone: 'tableau', texte: 'Lorsque votre application est déjà en service, nous aidons à organiser les demandes métiers, les recettes, les mises en production et la relation avec les prestataires. Pour passer de la gestion des urgences à une feuille de route partagée.' },
+  { titre: 'DevOps & Cloud', href: '/notre-expertise/devops-cloud/', image: 'expertise-devops-cloud.jpg', alt: 'Équipe observant un pipeline de déploiement et une infrastructure cloud', icone: 'nuage', texte: 'Pipelines CI/CD, conteneurs, supervision et infrastructures : nous relions la construction des applications à des pratiques de déploiement et d’exploitation maîtrisées, en mobilisant des expertises partenaires selon les besoins.' },
 ];
 ---
 <Base titre="Conseil, ingénierie et pilotage SI" description="Conseil IT, applications web, gouvernance SI, DevOps et accompagnement digital : Clic Silver donne forme à vos projets et en sécurise l’exploitation.">
@@ -79,12 +80,12 @@ const expertises = [
       <p class="chapeau chapeau--serre">Une même exigence de qualité, de la conception d’un service web au pilotage de son exploitation. Nous intervenons sur une mission ciblée ou tout au long de votre projet.</p>
       <div class="deux">
         {expertises.map((e) => (
-          <article class="carte-expertise">
+          <a class="carte-expertise" href={e.href}>
             <span class="pastille-coin"><Icone nom={e.icone} taille={28} /></span>
             <div class="carte-expertise__image"><Emplacement fichier={e.image} alt={e.alt} /></div>
             <h3>{e.titre}</h3>
             <p>{e.texte}</p>
-          </article>
+          </a>
         ))}
       </div>
     </div>

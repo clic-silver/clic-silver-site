@@ -113,6 +113,9 @@ h1, h2, h3 { margin: 0; }
 .carte-expertise:nth-child(even) .pastille-coin { left: auto; right: 74px; top: -8px; }
 .carte-expertise h3 { text-align: center; font-weight: 400; font-size: 2.3rem; margin-bottom: 40px; }
 .carte-expertise p { margin: 0; font-size: 1.4rem; text-align: justify; hyphens: auto; }
+a.carte-expertise { display: block; text-decoration: none; }
+a.carte-expertise:hover h3, a.carte-expertise:focus-visible h3 { color: var(--orange); }
+a.carte-expertise:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
 /* Accueil — appel à l'action, mosaïque d'images et de cartes */
 .appel { position: relative; min-height: 1600px; overflow: hidden; background: linear-gradient(180deg, var(--nuit) 0%, #16212a 55%, var(--nuit) 100%); }
