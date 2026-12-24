@@ -16,6 +16,12 @@ Réglages facultatifs dans `.env` (défauts dans `.env.example`) : `VITRINE_PORT
 
 Sans Docker, avec Node 22.23.4 ou plus : `npm ci` puis `npm run dev` (développement) ou `npm run build` (sortie dans `dist/`).
 
+## Contrôles
+`controles/lancer.sh [avant|apres]` construit le site dans l'image Node du `Dockerfile`, le sert en local et lance les contrôles du lot des dix corrections (DEC-VITRINE-033) :
+`controles/statiques.mjs` sur `dist/` (liens de l'accueil, liens vides, menu et pied de page, formulaire, balises de partage, plan du site, liens internes) et
+`controles/navigateur.mjs` avec Playwright (débordement des 20 pages à 360, 375, 768 et 1280 px, bouton d'appel au premier écran mobile, captures dans `captures/`).
+Réglages dans `.env` (défauts dans `.env.example`), dont le chemin de Playwright s'il n'est pas installé. Les contrôles ne font pas partie du site publié.
+
 ## Publication
 Chaque poussée sur `main` lance `.github/workflows/pages.yml`, qui construit le site et le publie sur GitHub Pages.
 Le réglage du site (nom, contact, identité légale, navigation, réseaux) est dans `src/data/site.ts` ; les textes des pages de détail dans `src/data/pages-detail.ts`.
@@ -55,3 +61,4 @@ Le réglage du site (nom, contact, identité légale, navigation, réseaux) est 
 | DEC-VITRINE-030 | 09/11/2026 | Mise en ligne de v1.0.0 sur https://clic-silver.com : domaine vérifié au niveau de l'organisation, certificat Let's Encrypt, HTTPS imposé. Tag `v1.0.0` et release GitHub. Mail de mise en production envoyé. Retour arrière : `git revert` puis push ; DNS : sauvegarde de la zone hors dépôt. | Feu vert de Brice. |
 | DEC-VITRINE-031 | 09/11/2026 | Accueil : bloc mosaïque « Un projet à faire avancer ? » supprimé (cadres d'images désordonnés ; l'appel au contact reste porté par « Parlons de vos enjeux » et son formulaire). Tuiles « Nos engagements concrets » redessinées : fond blanc, filet orange, numéro discret, titres plus fins, texte aligné à gauche. | Retour de Brice : rendu jugé non abouti. |
 | DEC-VITRINE-032 | 09/11/2026 | Tuiles « Nos engagements concrets » réalignées sur le langage du site : cartes noires arrondies comme les cartes d'expertise, pastille d'icône lumineuse, numéro orange, titre blanc en police de titre, texte gris clair aligné à gauche (remplace la version blanche de DEC-VITRINE-031). | Retour de Brice : tuiles hors du style du site. |
+| DEC-VITRINE-033 | 24/12/2026 | Lot transitoire des dix corrections du site en ligne (note MOE validée par Brice à la clôture du S0, le 23/12/2026) : appel de l'accueil en bouton, six blocs d'expertise cliquables, aucun débordement horizontal, Actualités hors menu et pied de page en `noindex`, bloc « Suivez-nous » retiré, « Nos prestations » au pied de page, mention « (nouvelle prestation) » retirée, statut juridique facultatif, balises de partage, `/sitemap.xml`. Site statique Astro, sans dépendance nouvelle. Contrôles écrits d'abord, en échec sur v1.0.1, puis un commit par correction sur la branche locale `lot-dix-corrections`. Étiquette locale `v1.0.1` sur la production (`d22d2d5`) comme point de retour. Rien n'est poussé : un push sur `main` publie le site, la publication attend l'ordre écrit de Brice (SITE-CS-05). DNS, messagerie et charte inchangés. | Note MOE du 23/12/2026 et réponses de CD du 24/12/2026. |
